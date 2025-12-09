@@ -2,82 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Paid Acquisition Proposal — SimplerSupply</title>
+  <title>Universal QR Payment Network – AU MVP POC</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    /* =========================================
-       CSS VARIABLE MAP (EDIT COLORS HERE)
-       ========================================= */
     :root {
-      --primary-gradient: linear-gradient(135deg, #4a3aff, #1a8fff);
-      --primary-gradient-soft: linear-gradient(135deg, #221a66, #12254f);
-      --accent-green: #c7ff4e;
-      --accent-green-soft: rgba(199, 255, 78, 0.12);
-      --accent-orange: #ff6b3d;
-      --accent-orange-soft: rgba(255, 107, 61, 0.15);
-      --bg-deep: #050816;
-      --bg-card: rgba(10, 16, 35, 0.95);
-      --bg-card-alt: rgba(16, 22, 48, 0.92);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-main: #f5f7ff;
-      --text-muted: #a5b0d8;
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --transition-fast: 220ms ease-out;
-      --transition-med: 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      --bg: #0b1020;
+      --bg-alt: #151a2c;
+      --bg-card: #1b2136;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.18);
+      --accent-2: #14b8a6;
+      --border: #262b42;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --warning: #fbbf24;
+      --success: #22c55e;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.35);
+      --transition-fast: 0.18s ease-out;
+      --sidebar-width: 250px;
     }
 
-    /* =========================================
-       GLOBAL RESET & BASE
-       ========================================= */
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
-      background: radial-gradient(circle at top, #1b2344 0, #02010c 55%, #000 100%);
-      color: var(--text-main);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 55%);
+      color: var(--text);
+      display: flex;
       min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Watermark background with logo (replace logo.png when you have it) */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: url("logo.png"); /* TODO: replace with your logo path or base64 */
-      background-repeat: repeat;
-      background-size: 120px auto;
-      opacity: 0.03;
-      mix-blend-mode: soft-light;
-      pointer-events: none;
-      z-index: -2;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: -40%;
-      background: radial-gradient(circle at 10% 0, rgba(105, 98, 255, 0.35), transparent 60%),
-                  radial-gradient(circle at 90% 100%, rgba(255, 182, 112, 0.4), transparent 55%);
-      opacity: 0.65;
-      filter: blur(10px);
-      pointer-events: none;
-      z-index: -3;
+      overflow: hidden;
     }
 
     a {
@@ -85,2047 +47,2203 @@
       text-decoration: none;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    main {
-      width: 100%;
-    }
-
-    .container {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* =========================================
-       NAVBAR
-       ========================================= */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: rgba(6, 10, 24, 0.96);
+      border-right: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 16px;
       backdrop-filter: blur(16px);
-      background: radial-gradient(circle at top left, rgba(82, 73, 255, 0.45), transparent 45%),
-                  linear-gradient(120deg, rgba(2, 5, 32, 0.96), rgba(2, 5, 24, 0.96));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 2;
     }
 
-    .nav-inner {
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 12px;
+    }
+
+    .logo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 220deg,
+        #4f46e5,
+        #22c55e,
+        #0ea5e9,
+        #f97316,
+        #4f46e5
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(79, 70, 229, 0.6);
+    }
+
+    .logo-circle span {
+      font-size: 16px;
+      font-weight: 800;
+      color: #020617;
+    }
+
+    .sidebar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-title-main {
+      font-weight: 650;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+    }
+
+    .sidebar-title-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .sidebar-section-label {
+      margin: 14px 10px 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      margin: 2px 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .nav-item:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: #e5e7eb;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: #e0e7ff;
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35);
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    .nav-item.active .nav-dot {
+      background: var(--accent);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .badge-beta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #bbf7d0;
+      margin-top: 6px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+
+    /* Main layout */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.7rem 1.5rem;
-      gap: 1rem;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .logo-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: var(--primary-gradient);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 0 1px rgba(199, 255, 78, 0.35), 0 15px 30px rgba(0, 0, 0, 0.7);
-      overflow: hidden;
-    }
-
-    .logo-wrap img {
-      width: 30px;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .brand-text-main {
-      font-weight: 650;
-      letter-spacing: 0.04em;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      opacity: 0.9;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .chip {
-      border-radius: var(--radius-pill);
-      padding: 0.35rem 0.85rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .chip::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 0% 0%, rgba(199, 255, 78, 0.15), transparent 50%);
-      opacity: 0;
-      transition: opacity var(--transition-fast);
-    }
-
-    .chip:hover::before {
-      opacity: 1;
-    }
-
-    .chip span {
-      position: relative;
+      padding: 0 22px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.92),
+        rgba(15, 23, 42, 0.86)
+      );
+      position: sticky;
+      top: 0;
       z-index: 1;
     }
 
-    .nav-pill {
-      background: radial-gradient(circle at top, rgba(199, 255, 78, 0.28), transparent 55%),
-        var(--primary-gradient);
-      color: #05010f;
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topbar-title {
+      font-size: 17px;
       font-weight: 600;
-      border: none;
-      box-shadow: 0 10px 24px rgba(6, 12, 54, 0.7);
-      transform-origin: center;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
-        background-position 300ms ease-out;
-      background-size: 200% 200%;
-      background-position: 0 50%;
     }
 
-    .nav-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 16px 34px rgba(13, 18, 86, 0.8);
-      background-position: 100% 50%;
-    }
-
-    @media (max-width: 720px) {
-      .nav-inner {
-        padding-inline: 1rem;
-      }
-      .brand-sub {
-        display: none;
-      }
-    }
-
-    /* =========================================
-       HERO SECTION
-       ========================================= */
-    .hero {
-      padding: 3.5rem 0 2.5rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
-      gap: 2rem;
-      align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      border-radius: var(--radius-pill);
-      padding: 0.22rem 0.9rem;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      border: 1px solid rgba(199, 255, 78, 0.45);
-      color: var(--accent-green);
-      background: linear-gradient(120deg, rgba(199, 255, 78, 0.18), transparent);
-      margin-bottom: 0.75rem;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-orange);
-      box-shadow: 0 0 12px rgba(255, 132, 74, 0.95);
-    }
-
-    .hero-title {
-      font-size: clamp(2.1rem, 3vw + 1rem, 3.1rem);
-      line-height: 1.1;
-      margin-bottom: 0.6rem;
-    }
-
-    .hero-title span {
-      background: var(--primary-gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-subtitle {
-      max-width: 32rem;
-      font-size: 0.98rem;
+    .topbar-subtitle {
+      font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 1.4rem;
     }
 
-    .hero-badges {
+    .topbar-right {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-bottom: 1.6rem;
-    }
-
-    .badge {
-      font-size: 0.75rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 50%),
-        rgba(8, 13, 40, 0.95);
-      color: var(--text-muted);
-    }
-
-    .badge strong {
-      color: var(--accent-green);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
       align-items: center;
-      margin-bottom: 1.8rem;
-    }
-
-    .btn {
-      border-radius: var(--radius-pill);
-      padding: 0.65rem 1.4rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
-        background-position 260ms ease-out, color var(--transition-fast);
-    }
-
-    .btn-primary {
-      background-image: linear-gradient(135deg, #ff8c42, #ff6b3d, #fbb034);
-      color: #1a0c06;
-      box-shadow: 0 14px 30px rgba(255, 107, 61, 0.45);
-      background-size: 200% 200%;
-      background-position: 0 50%;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 18px 40px rgba(255, 107, 61, 0.7);
-      background-position: 100% 50%;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: var(--text-muted);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(12, 20, 60, 0.9);
-      transform: translateY(-1px);
-    }
-
-    .hero-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      max-width: 26rem;
-    }
-
-    .hero-note strong {
-      color: var(--accent-green);
-    }
-
-    .hero-right {
-      position: relative;
-    }
-
-    .metrics-card {
-      border-radius: 24px;
-      padding: 1.3rem 1.2rem;
-      background: radial-gradient(circle at top left, rgba(74, 58, 255, 0.9), rgba(5, 3, 38, 0.94));
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      display: grid;
-      gap: 1rem;
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-    }
-
-    .metrics-card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: radial-gradient(circle at 10% 0%, rgba(199, 255, 78, 0.2), transparent 55%),
-        radial-gradient(circle at 80% 100%, rgba(255, 135, 90, 0.4), transparent 45%);
-      opacity: 0.7;
-      z-index: -1;
-    }
-
-    .metrics-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .metrics-title {
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      opacity: 0.9;
-    }
-
-    .metrics-tag {
-      font-size: 0.7rem;
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--radius-pill);
-      background: rgba(4, 3, 33, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: var(--accent-green);
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.65rem;
-    }
-
-    .metric-item {
-      padding: 0.65rem 0.7rem;
-      border-radius: 14px;
-      background: rgba(5, 5, 40, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
-      position: relative;
-      overflow: hidden;
-      cursor: default;
-    }
-
-    .metric-item::after {
-      content: "";
-      position: absolute;
-      inset: -30%;
-      opacity: 0;
-      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.26), transparent 45%);
-      mix-blend-mode: screen;
-      transition: opacity var(--transition-fast);
-    }
-
-    .metric-item:hover::after {
-      opacity: 1;
-    }
-
-    .metric-label {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .metric-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 0.05rem;
-    }
-
-    .metric-unit {
-      font-size: 0.75rem;
-      color: var(--accent-green);
-    }
-
-    .metric-footnote {
-      font-size: 0.7rem;
-      color: rgba(232, 235, 255, 0.8);
-      margin-top: 0.18rem;
-    }
-
-    .hero-tagline-small {
-      margin-top: 0.8rem;
-      font-size: 0.75rem;
-      color: rgba(231, 236, 255, 0.86);
-    }
-
-    /* =========================================
-       SECTION WRAPPERS
-       ========================================= */
-    section {
-      padding-block: 2.5rem;
-    }
-
-    section:nth-of-type(odd) {
-      background: radial-gradient(circle at top, rgba(11, 19, 68, 0.85), rgba(5, 5, 25, 0.96));
-    }
-
-    section:nth-of-type(even) {
-      background: radial-gradient(circle at top right, rgba(19, 29, 92, 0.85), rgba(4, 4, 18, 0.98));
-    }
-
-    .section-header {
-      margin-bottom: 1.8rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .section-title {
-      font-size: 1.26rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #e9ecff;
-    }
-
-    .section-kicker {
-      font-size: 0.8rem;
-      color: var(--accent-green);
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-    }
-
-    .section-description {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      max-width: 32rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.3rem;
-    }
-
-    @media (max-width: 900px) {
-      .grid-2,
-      .grid-3 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .card {
-      border-radius: var(--radius-lg);
-      padding: 1rem 1.1rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(18px);
-      transition: transform var(--transition-med), box-shadow var(--transition-med),
-        border-color var(--transition-med), background var(--transition-med);
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      opacity: 0;
-      background: radial-gradient(circle at 10% 0%, rgba(199, 255, 78, 0.17), transparent 50%),
-        radial-gradient(circle at 90% 100%, rgba(255, 107, 61, 0.3), transparent 60%);
-      transition: opacity var(--transition-med);
-      z-index: -1;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
-      border-color: rgba(199, 255, 78, 0.4);
-      background: var(--bg-card-alt);
-    }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card-title {
-      font-size: 0.98rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .card-subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
+      gap: 10px;
     }
 
     .pill {
-      display: inline-flex;
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+      display: flex;
+      gap: 6px;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.25rem 0.7rem;
-      font-size: 0.7rem;
-      border-radius: var(--radius-pill);
-      background: rgba(12, 19, 52, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text-muted);
     }
 
     .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-green);
-    }
-
-    ul.fancy-list {
-      list-style: none;
-      margin-top: 0.6rem;
-    }
-
-    ul.fancy-list li {
-      position: relative;
-      padding-left: 1.3rem;
-      font-size: 0.86rem;
-      margin-bottom: 0.45rem;
-      color: var(--text-muted);
-    }
-
-    ul.fancy-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.4rem;
       width: 7px;
       height: 7px;
-      border-radius: 50%;
-      background: var(--accent-orange);
-      box-shadow: 0 0 10px rgba(255, 107, 61, 0.85);
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
     }
 
-    /* =========================================
-       STRATEGY & OVERVIEW
-       ========================================= */
-    .label-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
+    .btn-primary {
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 12px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #eef2ff;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.45);
+      transition: var(--transition-fast);
     }
 
-    .chip-soft {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px dashed rgba(255, 255, 255, 0.16);
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 35px rgba(79, 70, 229, 0.55);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      background: transparent;
       color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-fast);
     }
 
-    /* =========================================
-       TARGET AUDIENCE
-       ========================================= */
-    .persona-tag {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: var(--radius-pill);
-      background: rgba(199, 255, 78, 0.12);
-      color: var(--accent-green);
-      border: 1px solid rgba(199, 255, 78, 0.4);
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: #e5e7eb;
     }
 
-    .persona-grid {
+    /* Content area */
+    .content-wrapper {
+      flex: 1;
+      overflow: auto;
+      padding: 18px 22px 26px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .grid {
       display: grid;
+      gap: 16px;
+    }
+
+    .grid-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
     }
 
-    @media (max-width: 900px) {
-      .persona-grid {
-        grid-template-columns: minmax(0, 1fr);
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (max-width: 1100px) {
+      body {
+        overflow: auto;
+      }
+      .sidebar {
+        display: none;
+      }
+      .main {
+        max-width: 100%;
+      }
+      .grid-3,
+      .grid-4,
+      .grid-2 {
+        grid-template-columns: 1fr;
       }
     }
 
-    .persona-card {
-      border-radius: 16px;
-      padding: 0.9rem 0.9rem;
-      border: 1px solid var(--border-subtle);
-      background: rgba(9, 14, 45, 0.95);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      font-size: 0.83rem;
-    }
-
-    .persona-card h4 {
-      margin-bottom: 0.2rem;
-    }
-
-    .persona-meta {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-    }
-
-    /* =========================================
-       TECHNICAL DETAILS
-       ========================================= */
-    .stack-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-    }
-
-    .stack-tag {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: var(--radius-pill);
-      background: rgba(15, 23, 66, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-muted);
-    }
-
-    .diagram-card {
-      background: radial-gradient(circle at top left, rgba(74, 58, 255, 0.3), rgba(5, 3, 32, 0.96));
-      border-radius: 20px;
-      padding: 1rem 1rem 1.2rem;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    .card {
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 90%);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
       box-shadow: var(--shadow-soft);
       position: relative;
       overflow: hidden;
     }
 
-    .diagram-title {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 0.65rem;
-      color: rgba(233, 236, 255, 0.9);
-    }
-
-    .diagram-note {
-      font-size: 0.78rem;
-      color: rgba(210, 222, 255, 0.94);
-      margin-bottom: 0.5rem;
-    }
-
-    .diagram-container {
-      width: 100%;
-      height: 220px;
-    }
-
-    svg.arch-diagram {
-      width: 100%;
-      height: 100%;
-    }
-
-    .diagram-label {
-      font-size: 9px;
-      fill: #f8f5ff;
-    }
-
-    /* =========================================
-       ESTIMATIONS & FINANCIALS
-       ========================================= */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 1.3rem;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .pricing-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .pricing-card {
-      border-radius: 18px;
-      padding: 1rem 1.1rem 1.2rem;
-      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.04), rgba(11, 16, 54, 0.95));
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-      transform-origin: center;
-      transition: transform var(--transition-med), box-shadow var(--transition-med),
-        border-color var(--transition-med), background var(--transition-med);
-    }
-
-    .pricing-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: rgba(199, 255, 78, 0.6);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
-      background: radial-gradient(circle at top left, rgba(199, 255, 78, 0.22), rgba(2, 5, 32, 0.98));
-    }
-
-    .pricing-header {
+    .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 0.6rem;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
-    .pricing-title {
-      font-size: 1rem;
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #e5e7eb;
     }
 
-    .pricing-price {
-      font-size: 1.3rem;
-      font-weight: 700;
-    }
-
-    .pricing-period {
-      font-size: 0.75rem;
+    .card-subtitle {
+      font-size: 11px;
       color: var(--text-muted);
     }
 
-    .pricing-meta {
-      font-size: 0.8rem;
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 600;
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 0.7rem;
     }
 
-    .pill-accent {
-      background: var(--accent-orange-soft);
-      border-color: var(--accent-orange);
-      color: #ffd2c1;
+    .kpi-trend {
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
     }
 
-    .pill-green {
-      background: var(--accent-green-soft);
-      border-color: rgba(199, 255, 78, 0.7);
-      color: var(--accent-green);
+    .trend-up {
+      color: #4ade80;
+    }
+
+    .trend-down {
+      color: #f97373;
+    }
+
+    .pill-soft {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--text-muted);
+    }
+
+    .pill-soft.success {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      background: rgba(4, 120, 87, 0.16);
+    }
+
+    .pill-soft.warning {
+      border-color: rgba(234, 179, 8, 0.8);
+      color: #facc15;
+      background: rgba(161, 98, 7, 0.16);
+    }
+
+    .pill-soft.danger {
+      border-color: rgba(248, 113, 113, 0.8);
+      color: #fecaca;
+      background: rgba(127, 29, 29, 0.18);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-2);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .qr-box {
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .qr-placeholder {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(15, 23, 42, 1),
+        rgba(15, 23, 42, 1) 6px,
+        rgba(30, 64, 175, 0.6) 6px,
+        rgba(30, 64, 175, 0.6) 12px
+      );
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qr-placeholder::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 5px;
+      border: 2px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .qr-info {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .qr-pill-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* Tables */
+    .table-wrapper {
+      max-height: 260px;
+      overflow: auto;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 0.7rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    thead {
-      background: rgba(12, 19, 52, 0.9);
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.96);
     }
 
     th,
     td {
-      padding: 0.4rem 0.45rem;
+      padding: 7px 9px;
       text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.98);
     }
 
     th {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(220, 226, 255, 0.95);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.98);
+      font-weight: 500;
+      color: var(--text-muted);
+      z-index: 1;
     }
 
-    tbody tr:nth-of-type(even) {
-      background: rgba(10, 16, 45, 0.75);
+    tr:hover td {
+      background: rgba(30, 64, 175, 0.15);
     }
 
-    /* =========================================
-       ROI CHART (INTERACTIVE)
-       ========================================= */
-    .chart-card {
-      border-radius: 18px;
-      padding: 1rem 1.1rem 1.2rem;
-      background: radial-gradient(circle at top left, rgba(74, 58, 255, 0.28), rgba(3, 5, 30, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      position: relative;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
     }
 
-    .chart-header {
+    .status-pill.low {
+      border-color: rgba(34, 197, 94, 0.8);
+      color: #bbf7d0;
+    }
+
+    .status-pill.medium {
+      border-color: rgba(234, 179, 8, 0.8);
+      color: #facc15;
+    }
+
+    .status-pill.high {
+      border-color: rgba(248, 113, 113, 0.8);
+      color: #fecaca;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 7px 10px;
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .form-textarea {
+      border-radius: 12px;
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(129, 140, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.6);
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flex-between {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .chart-title {
-      font-size: 0.9rem;
-    }
-
-    .chart-legend {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .legend-item {
-      font-size: 0.75rem;
-      display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 10px;
+    }
+
+    .mt-4 {
+      margin-top: 12px;
+    }
+
+    .mt-2 {
+      margin-top: 6px;
+    }
+
+    .mt-1 {
+      margin-top: 3px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
       color: var(--text-muted);
     }
 
-    .legend-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-green);
-    }
-
-    .legend-dot-secondary {
-      background: var(--accent-orange);
-    }
-
-    .chart-body {
-      margin-top: 0.4rem;
-      position: relative;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: 190px;
-      overflow: visible;
-    }
-
-    .chart-tooltip {
-      position: fixed;
-      pointer-events: none;
-      padding: 0.35rem 0.6rem;
-      font-size: 0.72rem;
-      border-radius: 8px;
-      background: rgba(4, 6, 24, 0.96);
-      color: #fefefe;
-      border: 1px solid rgba(199, 255, 78, 0.6);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
-      opacity: 0;
-      transform: translate(-50%, -140%);
-      transition: opacity 140ms ease-out, transform 140ms ease-out;
-      z-index: 1000;
-      white-space: nowrap;
-    }
-
-    .chart-tooltip.visible {
-      opacity: 1;
-      transform: translate(-50%, -120%);
-    }
-
-    /* =========================================
-       COMPETITOR SNAPSHOT
-       ========================================= */
-    .competitor-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 900px) {
-      .competitor-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .comp-matrix-table th,
-    .comp-matrix-table td {
-      font-size: 0.76rem;
-    }
-
-    .badge-rating {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.2rem;
-      font-size: 0.74rem;
-    }
-
-    .dot-strength {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-green);
-    }
-
-    .dot-medium {
-      background: #ffd666;
-    }
-
-    .dot-weak {
-      background: #ff6b3d;
-    }
-
-    /* =========================================
-       SWOT
-       ========================================= */
-    .swot-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    @media (max-width: 900px) {
-      .swot-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .swot-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .swot-card {
-      border-radius: 16px;
-      padding: 0.85rem 0.9rem;
-      border: 1px solid var(--border-subtle);
-      background: rgba(7, 10, 34, 0.96);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
-      font-size: 0.82rem;
-    }
-
-    .swot-label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      margin-bottom: 0.25rem;
-    }
-
-    .swot-S {
-      color: var(--accent-green);
-    }
-
-    .swot-W {
-      color: #ffd666;
-    }
-
-    .swot-O {
-      color: #4ad5ff;
-    }
-
-    .swot-T {
-      color: var(--accent-orange);
-    }
-
-    /* =========================================
-       SUPPORT & CTA
-       ========================================= */
-    .support-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-      gap: 1.4rem;
-    }
-
-    @media (max-width: 900px) {
-      .support-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .timeline {
-      list-style: none;
-      margin-top: 0.5rem;
-      padding-left: 0.4rem;
-      border-left: 1px dashed rgba(255, 255, 255, 0.15);
-    }
-
-    .timeline li {
-      position: relative;
-      padding-left: 1rem;
-      margin-bottom: 0.65rem;
-      font-size: 0.82rem;
+    .small-label {
+      font-size: 10px;
       color: var(--text-muted);
     }
 
-    .timeline li::before {
-      content: "";
-      position: absolute;
-      left: -6px;
-      top: 0.2rem;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 2px solid rgba(199, 255, 78, 0.85);
-      background: #050816;
+    .code-box {
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      padding: 7px 9px;
+      font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      font-size: 11px;
+      border: 1px solid rgba(30, 64, 175, 0.9);
+      color: #e5e7eb;
+      overflow-x: auto;
     }
 
-    .cta-panel {
-      border-radius: 18px;
-      padding: 1rem 1.1rem;
-      background: radial-gradient(circle at top left, rgba(199, 255, 78, 0.24), rgba(6, 8, 32, 0.98));
-      border: 1px solid rgba(199, 255, 78, 0.75);
-      box-shadow: var(--shadow-soft);
-      font-size: 0.9rem;
+    .text-green {
+      color: #4ade80;
     }
-
-    .cta-panel h3 {
-      margin-bottom: 0.45rem;
+    .text-amber {
+      color: #fbbf24;
     }
-
-    .cta-points {
-      margin: 0.35rem 0 0.6rem;
-      padding-left: 1rem;
-    }
-
-    .cta-points li {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .cta-footer {
-      font-size: 0.8rem;
-      color: rgba(15, 16, 40, 0.9);
-      font-weight: 600;
-    }
-
-    /* =========================================
-       ANIMATIONS ON SCROLL
-       ========================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 520ms var(--transition-med),
-        transform 520ms var(--transition-med);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal.delay-1 {
-      transition-delay: 80ms;
-    }
-
-    .reveal.delay-2 {
-      transition-delay: 160ms;
-    }
-
-    .reveal.delay-3 {
-      transition-delay: 240ms;
-    }
-
-    .reveal.delay-4 {
-      transition-delay: 320ms;
-    }
-
-    /* =========================================
-       FOOTER COMPLIANCE NOTE
-       ========================================= */
-    .footer-note-wrapper {
-      position: relative;
-      padding: 1.6rem 0 2.2rem;
-      background: linear-gradient(135deg, #12162f, #080919);
-    }
-
-    .footer-ribbon {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    .ribbon-inner {
-      position: relative;
-      border-radius: 16px;
-      padding: 0.85rem 1.1rem;
-      background: linear-gradient(135deg, #ffd666, #ff8c42, #ff6b3d);
-      color: #1a0801;
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .ribbon-inner::before,
-    .ribbon-inner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.35), transparent 40%);
-      mix-blend-mode: soft-light;
-      opacity: 0.35;
-      pointer-events: none;
-    }
-
-    .ribbon-inner::after {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.18),
-        rgba(255, 255, 255, 0.18) 3px,
-        transparent 3px,
-        transparent 7px
-      );
-      opacity: 0.28;
-    }
-
-    .footer-caption {
-      text-align: center;
-      margin-top: 0.6rem;
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    .text-red {
+      color: #f97373;
     }
   </style>
 </head>
-
 <body>
-  <!-- ================= NAVBAR ================= -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <div class="nav-left">
-        <div class="logo-wrap">
-          <!-- Replace logo.png with your final logo asset -->
-          <img src="logo.png" alt="Company Logo">
-        </div>
-        <div>
-          <div class="brand-text-main">Paid Acquisition Proposal</div>
-          <div class="brand-sub">LinkedIn Beta Lead Engine for SimplerSupply</div>
-        </div>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-circle">
+        <span>UQ</span>
       </div>
-      <div class="nav-links">
-        <button class="chip nav-pill" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">
-          <span>Project Overview</span>
-        </button>
-        <button class="chip" onclick="document.getElementById('strategy').scrollIntoView({behavior:'smooth'})">
-          <span>Strategy</span>
-        </button>
-        <button class="chip" onclick="document.getElementById('financials').scrollIntoView({behavior:'smooth'})">
-          <span>Financials</span>
-        </button>
-        <button class="chip" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">
-          <span>Next Steps</span>
-        </button>
+      <div class="sidebar-title">
+        <div class="sidebar-title-main">Universal QR Network</div>
+        <div class="sidebar-title-sub">AU Cross-Border MVP • POC</div>
       </div>
     </div>
-  </nav>
 
-  <main>
-    <!-- ================= HERO / OVERVIEW ================= -->
-    <section class="hero" id="overview">
-      <div class="container hero-grid">
-        <div class="hero-left reveal">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>Private Beta Growth Plan</span>
-          </div>
-          <h1 class="hero-title">
-            Turning <span>LinkedIn</span> into a predictable
-            <span>CPG lead engine</span>.
-          </h1>
-          <p class="hero-subtitle">
-            A focused, experiment-driven acquisition plan to consistently generate
-            senior decision-maker leads for small CPG suppliers in Singapore —
-            with full transparency, measurable ROI, and zero marketing fluff.
-          </p>
-          <div class="hero-badges">
-            <span class="badge"><strong>Target:</strong> 5+ qualified leads/week</span>
-            <span class="badge"><strong>Channel:</strong> LinkedIn Lead Gen</span>
-            <span class="badge"><strong>Focus:</strong> Beta sign-ups & demos</span>
-          </div>
-          <div class="hero-actions">
-            <button class="btn btn-primary" onclick="document.getElementById('strategy').scrollIntoView({behavior:'smooth'})">
-              View Strategy &amp; Financials
-            </button>
-            <button class="btn btn-ghost" onclick="document.getElementById('financials').scrollIntoView({behavior:'smooth'})">
-              See Estimations &amp; ROI
-            </button>
-          </div>
-          <p class="hero-note">
-            This proposal is built for
-            <strong>clarity, data, and speed.</strong> Every section below is
-            designed to show how we go from zero tracking to a scalable,
-            experiment-led lead system — and when it makes sense to increase spend.
-          </p>
+    <div class="sidebar-section-label">Overview</div>
+    <div class="nav-item active" data-section="dashboard">
+      <div class="nav-dot"></div>
+      <span>Executive Dashboard</span>
+    </div>
+
+    <div class="sidebar-section-label">Core Flows</div>
+    <div class="nav-item" data-section="routing">
+      <div class="nav-dot"></div>
+      <span>Routing Simulator</span>
+    </div>
+    <div class="nav-item" data-section="onboarding">
+      <div class="nav-dot"></div>
+      <span>Onboarding & KYC</span>
+    </div>
+    <div class="nav-item" data-section="compliance">
+      <div class="nav-dot"></div>
+      <span>Compliance & Risk</span>
+    </div>
+    <div class="nav-item" data-section="ledger">
+      <div class="nav-dot"></div>
+      <span>Ledger & Settlement</span>
+    </div>
+    <div class="nav-item" data-section="webhooks">
+      <div class="nav-dot"></div>
+      <span>Webhooks & Notifications</span>
+    </div>
+
+    <div class="sidebar-footer">
+      AU MVP • Phase 1<br />
+      <span class="small-label">Static POC · Demo data only</span>
+      <div class="badge-beta">
+        <span class="pill-dot"></span>
+        Closed Pilot Mode
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Executive Prototype</div>
+        <div class="topbar-subtitle">
+          End-to-end flow simulation with synthetic but realistic AU cross-border payment data.
         </div>
+      </div>
+      <div class="topbar-right">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Sandbox: Stable • AU Pilot</span>
+        </div>
+        <button class="btn-secondary" id="btn-refresh-data">
+          ⟳ Refresh Dummy Data
+        </button>
+        <button class="btn-primary" id="btn-run-demo">
+          ▶ Run Full Demo Flow
+        </button>
+      </div>
+    </header>
 
-        <div class="hero-right reveal delay-1">
-          <div class="metrics-card">
-            <div class="metrics-top">
+    <div class="content-wrapper">
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="section active">
+        <div class="grid grid-4">
+          <div class="card">
+            <div class="card-header">
               <div>
-                <div class="metrics-title">Projected Beta Funnel Snapshot</div>
-                <div style="font-size:0.78rem;color:rgba(230,233,255,0.82);margin-top:0.15rem;">
-                  Based on conservative early-stage benchmarks for B2B SaaS.
-                </div>
+                <div class="card-title">Processed Volume (Last 24h)</div>
+                <div class="card-subtitle">All corridors • Authorised</div>
               </div>
-              <span class="metrics-tag">Pilot: 1–2 Months</span>
+              <span class="pill-soft success">LIVE · T+0</span>
             </div>
-            <div class="metrics-grid" aria-label="Key performance indicators">
-              <div class="metric-item">
-                <div class="metric-label">Weekly Qualified Leads</div>
-                <div class="metric-value">
-                  <span class="counter" data-target="7">0</span>
-                  <span class="metric-unit">/wk</span>
-                </div>
-                <div class="metric-footnote">Target: 5/wk, built-in buffer.</div>
-              </div>
-              <div class="metric-item">
-                <div class="metric-label">Estimated Lead-to-Conversation</div>
-                <div class="metric-value">
-                  <span class="counter" data-target="45">0</span>
-                  <span class="metric-unit">%</span>
-                </div>
-                <div class="metric-footnote">
-                  Prioritising senior roles in small CPG suppliers.
-                </div>
-              </div>
-              <div class="metric-item">
-                <div class="metric-label">Initial Test Budget</div>
-                <div class="metric-value">
-                  <span class="metric-unit">S$</span>
-                  <span class="counter" data-target="500">0</span>
-                </div>
-                <div class="metric-footnote">Scaled once a winning angle is clear.</div>
-              </div>
+            <div class="kpi-value" id="kpi-volume">$1,842,190</div>
+            <div class="kpi-label">
+              Across <span id="kpi-tx-count">12,431</span> transactions
             </div>
-            <p class="hero-tagline-small">
-              Shared metrics are directional only. We’ll validate real performance
-              via a structured <strong>Month 0–1 experiment plan</strong> with clear
-              weekly reviews.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= STRATEGY & OVERVIEW ================= -->
-    <section id="strategy">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker">Phase-by-Phase Approach</div>
-            <h2 class="section-title">Strategy &amp; Overview</h2>
-          </div>
-          <p class="section-description">
-            We’ll treat this as a live experiment loop: validate audience and messaging,
-            build a lean funnel with tracking, then scale the winning combinations — or
-            pivot quickly with data if we’re not hitting the mark.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card reveal delay-1">
-            <div class="label-row">
-              <span class="pill"><span class="pill-dot"></span> Phase 0 – 1</span>
-              <span class="chip-soft">Goals &amp; Objectives</span>
-            </div>
-            <h3 class="card-title">From zero tracking to measurable traction</h3>
-            <p class="card-subtitle">
-              Define the right success metrics and build the minimum systems required
-              to measure them accurately.
-            </p>
-            <ul class="fancy-list">
-              <li>Primary goal: reliable flow of 5+ qualified CPG supplier leads/week.</li>
-              <li>Secondary goal: identify 1–2 high-performing value propositions.</li>
-              <li>Establish baseline CPL and lead-to-conversation conversion rate.</li>
-              <li>Create a repeatable weekly optimisation rhythm.</li>
-            </ul>
-          </div>
-
-          <div class="card reveal delay-2">
-            <div class="label-row">
-              <span class="pill"><span class="pill-dot"></span> What we need to unlock</span>
-              <span class="chip-soft">Key Needs</span>
-            </div>
-            <h3 class="card-title">Lean, fast, and focused on signal</h3>
-            <p class="card-subtitle">
-              Only implement what is strictly necessary to make smart decisions.
-            </p>
-            <ul class="fancy-list">
-              <li>Tightly-defined LinkedIn audiences: senior roles at &lt;20 headcount CPG suppliers.</li>
-              <li>Hypothesis-led messaging: errors, chaos, and manual admin reduction.</li>
-              <li>Minimal tracking stack: UTMs + LinkedIn events + simple lead log.</li>
-              <li>Agreed definition of a “qualified lead” and what happens next.</li>
-            </ul>
-          </div>
-
-          <div class="card reveal delay-3">
-            <div class="label-row">
-              <span class="pill"><span class="pill-dot"></span> Outside-in view</span>
-              <span class="chip-soft">Market Trends</span>
-            </div>
-            <h3 class="card-title">Why this moment favours SimplerSupply</h3>
-            <p class="card-subtitle">
-              Small CPG teams are under pressure to modernise without adopting heavy systems.
-            </p>
-            <ul class="fancy-list">
-              <li>Shift away from spreadsheets/WhatsApp towards lightweight web tools.</li>
-              <li>Preference for “no training, no IT” SaaS with immediate ROI.</li>
-              <li>Increased focus on reducing stock-outs and manual admin costs.</li>
-              <li>LinkedIn is where founders and senior operators actively seek B2B tools.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TARGET AUDIENCE ================= -->
-    <section id="audience">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker">Ideal Customer Profile</div>
-            <h2 class="section-title">Target Audience</h2>
-          </div>
-          <p class="section-description">
-            We focus narrowly on small CPG suppliers in Singapore, prioritising senior
-            roles where a single conversation can quickly lead to a pilot or long-term account.
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <div class="card reveal delay-1">
-            <h3 class="card-title">Demographics &amp; Segmentation</h3>
-            <p class="card-subtitle">
-              Who we’re speaking to, and how we’ll segment them on LinkedIn.
-            </p>
-            <ul class="fancy-list">
-              <li><strong>Geography:</strong> Singapore (initially), with expansion lanes into MY / ID / PH later.</li>
-              <li><strong>Company size:</strong> &lt;20 headcount CPG suppliers and distributors.</li>
-              <li><strong>Roles:</strong> Founder, Managing Director, Operations Manager, Supply Chain/Logistics lead.</li>
-              <li><strong>Industry tags:</strong> Food &amp; beverage CPG, health &amp; wellness, personal care, niche FMCG.</li>
-              <li><strong>Exclusions:</strong> Large enterprises with heavy ERP/legacy system requirements.</li>
-            </ul>
-            <div class="stack-tags" style="margin-top:0.7rem;">
-              <span class="stack-tag persona-tag">Small CPG suppliers (SG)</span>
-              <span class="stack-tag">Ops / Supply Chain decision-makers</span>
-              <span class="stack-tag">Digital-open, resource-constrained teams</span>
+            <div class="kpi-trend trend-up">
+              ▲ +12.4% vs. previous 24h
             </div>
           </div>
 
-          <div class="card reveal delay-2">
-            <h3 class="card-title">User Personas</h3>
-            <p class="card-subtitle">
-              Three representative personas for messaging, creative and targeting.
-            </p>
-            <div class="persona-grid">
-              <div class="persona-card">
-                <h4>Ops Manager Olivia</h4>
-                <div class="persona-meta">Ops Manager · 10–15 person CPG supplier</div>
-                <p>
-                  Lives in spreadsheets and WhatsApp groups. Constantly firefighting
-                  stock issues and manual reorder errors. Wants a tool that “just works”
-                  without another system to maintain.
-                </p>
-              </div>
-              <div class="persona-card">
-                <h4>Founder Farid</h4>
-                <div class="persona-meta">Managing Director · Growing CPG brand</div>
-                <p>
-                  Focused on revenue, but frustrated by operations chaos. Skeptical of
-                  complex SaaS. Responds to simple, low-friction tools that save time
-                  and reduce staff dependency.
-                </p>
-              </div>
-              <div class="persona-card">
-                <h4>Stockist Sarah</h4>
-                <div class="persona-meta">Key Stockist · Multi-outlet retailer</div>
-                <p>
-                  Wants fewer back-and-forth messages for restocking. Values clear
-                  order history and predictable deliveries. A positive experience for
-                  her reinforces SimplerSupply’s value to suppliers.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TECHNICAL DETAILS ================= -->
-    <section id="technical">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker">Execution Blueprint</div>
-            <h2 class="section-title">Technical Details</h2>
-          </div>
-          <p class="section-description">
-            Under the hood, the system stays intentionally lightweight: minimal tooling,
-            reliable tracking, and a clear path to upgrade only when volume demands it.
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <div class="card reveal delay-1">
-            <h3 class="card-title">Stack &amp; Integrations</h3>
-            <p class="card-subtitle">
-              Built to respect your current “manual outreach” flow while preparing for future scaling.
-            </p>
-            <div class="stack-tags">
-              <span class="stack-tag">LinkedIn Campaign Manager</span>
-              <span class="stack-tag">LinkedIn Lead Gen Forms</span>
-              <span class="stack-tag">UTM-based tracking</span>
-              <span class="stack-tag">Lightweight lead sheet (Notion/Sheets)</span>
-              <span class="stack-tag">Optional Meta / remarketing layer later</span>
-            </div>
-            <ul class="fancy-list" style="margin-top:0.7rem;">
-              <li>Install and verify LinkedIn insight tag across core pages.</li>
-              <li>Define conversion events (lead submission, calls booked, demos held).</li>
-              <li>Set up UTM templates to attribute leads to campaigns and angles.</li>
-              <li>Log qualitative feedback (lead quality, objections, fit) in a simple sheet.</li>
-              <li>Prepare architecture to plug into CRM later without rework.</li>
-            </ul>
-          </div>
-
-          <div class="diagram-card reveal delay-2" aria-label="High-level architecture diagram">
-            <div class="diagram-title">High-level Architecture</div>
-            <p class="diagram-note">
-              A minimal but robust flow from impression → lead → manual outreach →
-              feedback loop, with room to layer CRM and automation later.
-            </p>
-            <div class="diagram-container">
-              <svg class="arch-diagram" viewBox="0 0 460 220">
-                <!-- Nodes -->
-                <defs>
-                  <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#4a3aff" />
-                    <stop offset="100%" stop-color="#1a8fff" />
-                  </linearGradient>
-                  <linearGradient id="nodeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#ff6b3d" />
-                    <stop offset="100%" stop-color="#ffb347" />
-                  </linearGradient>
-                </defs>
-
-                <!-- LinkedIn Ads -->
-                <rect x="18" y="60" width="118" height="50" rx="12" fill="url(#nodeGrad)" opacity="0.95" />
-                <text x="77" y="82" class="diagram-label" text-anchor="middle">LinkedIn Ads</text>
-                <text x="77" y="96" class="diagram-label" text-anchor="middle">Impressions &amp; Clicks</text>
-
-                <!-- Lead Form -->
-                <rect x="174" y="30" width="118" height="50" rx="12" fill="#181c4b" opacity="0.98"
-                  stroke="rgba(199,255,78,0.9)" stroke-width="1.5" />
-                <text x="233" y="52" class="diagram-label" text-anchor="middle">Lead Gen Form</text>
-                <text x="233" y="66" class="diagram-label" text-anchor="middle">(short vs. long)</text>
-
-                <!-- Lead Log -->
-                <rect x="174" y="125" width="118" height="58" rx="12" fill="#0b102f" opacity="0.98"
-                  stroke="rgba(255,255,255,0.3)" stroke-width="1" />
-                <text x="233" y="147" class="diagram-label" text-anchor="middle">Lead Log Sheet</text>
-                <text x="233" y="161" class="diagram-label" text-anchor="middle">+ Qualification Notes</text>
-
-                <!-- Manual Outreach -->
-                <rect x="330" y="60" width="118" height="50" rx="12" fill="url(#nodeGrad2)" opacity="0.95" />
-                <text x="389" y="82" class="diagram-label" text-anchor="middle">Manual Outreach</text>
-                <text x="389" y="96" class="diagram-label" text-anchor="middle">Calls &amp; Demos</text>
-
-                <!-- Analytics -->
-                <rect x="330" y="145" width="118" height="50" rx="12" fill="#101637" opacity="0.98"
-                  stroke="rgba(199,255,78,0.85)" stroke-width="1.2" />
-                <text x="389" y="167" class="diagram-label" text-anchor="middle">Performance Insights</text>
-                <text x="389" y="181" class="diagram-label" text-anchor="middle">CPL, Lead Quality, Angles</text>
-
-                <!-- Arrows -->
-                <line x1="136" y1="85" x2="174" y2="55" stroke="#c7ff4e" stroke-width="1.5" marker-end="url(#arrow)" />
-                <line x1="292" y1="55" x2="330" y2="85" stroke="#c7ff4e" stroke-width="1.5" marker-end="url(#arrow)" />
-                <line x1="233" y1="80" x2="233" y2="125" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"
-                  stroke-dasharray="4 4" />
-                <line x1="292" y1="154" x2="330" y2="170" stroke="rgba(255,255,255,0.9)" stroke-width="1.3"
-                  marker-end="url(#arrow)" />
-                <line x1="330" y1="70" x2="292" y2="50" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"
-                  stroke-dasharray="4 4" />
-
-                <defs>
-                  <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"
-                    markerUnits="strokeWidth">
-                    <path d="M0,0 L0,6 L6,3 z" fill="#c7ff4e" />
-                  </marker>
-                </defs>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= ESTIMATIONS & FINANCIALS ================= -->
-    <section id="financials">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker">Transparent Numbers</div>
-            <h2 class="section-title">Estimations &amp; Financials</h2>
-          </div>
-          <p class="section-description">
-            Below is a clear breakdown of the proposed effort, hourly assumptions, and
-            indicative ROI model. All figures are estimates — we will refine based on
-            real data from Month 1.
-          </p>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- Left: Estimation Table -->
-          <div class="pricing-card reveal delay-1">
-            <div class="pricing-header">
+          <div class="card">
+            <div class="card-header">
               <div>
-                <div class="pricing-title">Pilot Scope &amp; Effort</div>
-                <div class="pricing-meta">
-                  1–2 month pilot · ~1–1.5 days/week equivalent · Hourly basis for transparency.
-                </div>
+                <div class="card-title">Rail Success Rate</div>
+                <div class="card-subtitle">Weighted by volume</div>
               </div>
+              <span class="pill-soft">Rails: PayID · UPI · DuitNow · AP+</span>
+            </div>
+            <div class="kpi-value" id="kpi-success">98.7%</div>
+            <div class="kpi-label">Last 10,000 routed attempts</div>
+            <div class="kpi-trend trend-up">
+              ▲ +0.8% after routing optimisation
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
               <div>
-                <div class="pricing-price">$40<span class="pricing-period">/hr</span></div>
-                <div class="pill pill-accent">Aligned with scoped deliverables</div>
+                <div class="card-title">FX Savings vs. Card Rails</div>
+                <div class="card-subtitle">Effective merchant savings</div>
               </div>
+              <span class="pill-soft warning">AU ↔ IN · AU ↔ MY · AU ↔ PK</span>
             </div>
-
-            <table aria-label="Project estimation table">
-              <thead>
-                <tr>
-                  <th>Task</th>
-                  <th>Details</th>
-                  <th>Technical Task Implementation</th>
-                  <th>Timeline</th>
-                  <th>Hourly Rate (USD)</th>
-                  <th>Estimated Hours</th>
-                  <th>Estimated Cost (USD)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Phase 0 – Market &amp; Funnel Audit</td>
-                  <td>Audience validation, messaging hypotheses, funnel readiness review.</td>
-                  <td>Define ICP filters, build hypothesis matrix, review assets, map tracking.</td>
-                  <td>Week 1</td>
-                  <td>$40</td>
-                  <td>10</td>
-                  <td>$400</td>
-                </tr>
-                <tr>
-                  <td>Tracking &amp; Lead Logging Setup</td>
-                  <td>LinkedIn insight tag, UTMs, basic lead log.</td>
-                  <td>Install tag, create UTM templates, configure lead sheet &amp; fields.</td>
-                  <td>Days 3–5</td>
-                  <td>$40</td>
-                  <td>6</td>
-                  <td>$240</td>
-                </tr>
-                <tr>
-                  <td>Campaign Strategy &amp; Structuring</td>
-                  <td>Design campaign architecture and test plan.</td>
-                  <td>Define angles, structure campaigns, set budgets &amp; naming conventions.</td>
-                  <td>Week 2</td>
-                  <td>$40</td>
-                  <td>8</td>
-                  <td>$320</td>
-                </tr>
-                <tr>
-                  <td>Creative Production (Static/Variants)</td>
-                  <td>4 base creatives + variations monthly.</td>
-                  <td>Design visuals, apply brand system, export in platform-ready formats.</td>
-                  <td>Monthly</td>
-                  <td>$40</td>
-                  <td>12</td>
-                  <td>$480</td>
-                </tr>
-                <tr>
-                  <td>Ad Copywriting</td>
-                  <td>6–8 copy variants (short &amp; long).</td>
-                  <td>Craft hooks, CTAs and value props; A/B test combos.</td>
-                  <td>Monthly</td>
-                  <td>$40</td>
-                  <td>6</td>
-                  <td>$240</td>
-                </tr>
-                <tr>
-                  <td>Campaign Setup &amp; Launch</td>
-                  <td>Create and QA all campaigns &amp; lead forms.</td>
-                  <td>Build campaigns, configure targeting, set bids, QA forms &amp; flows.</td>
-                  <td>Week 2–3</td>
-                  <td>$40</td>
-                  <td>10</td>
-                  <td>$400</td>
-                </tr>
-                <tr>
-                  <td>Weekly Optimisation &amp; Reporting</td>
-                  <td>Performance reviews and adjustments.</td>
-                  <td>Analyse CPL, cut underperformers, scale winners, propose new tests.</td>
-                  <td>Weekly</td>
-                  <td>$40</td>
-                  <td>12</td>
-                  <td>$480</td>
-                </tr>
-                <tr>
-                  <td>Manual Lead Handoff Framework</td>
-                  <td>Make human follow-up consistent and measurable.</td>
-                  <td>Design scoring model, outreach templates, SLAs for response times.</td>
-                  <td>Week 3</td>
-                  <td>$40</td>
-                  <td>6</td>
-                  <td>$240</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--text-muted);">
-              These line items roll up into a predictable
-              <strong>monthly retainer of approximately $1,200 USD</strong> for the
-              pilot, excluding ad spend and performance bonus.
-            </p>
+            <div class="kpi-value" id="kpi-fx-savings">$21,904</div>
+            <div class="kpi-label">Last 30 days (simulated)</div>
+            <div class="kpi-trend trend-up">
+              ▲ Avg. 62–140 bps cheaper than card
+            </div>
           </div>
 
-          <!-- Right: ROI Chart -->
-          <div class="chart-card reveal delay-2">
-            <div class="chart-header">
+          <div class="card">
+            <div class="card-header">
               <div>
-                <div class="chart-title">Indicative ROI Model (Pilot)</div>
-                <div style="font-size:0.78rem;color:var(--text-muted);">
-                  Illustrative only — using conservative benchmarks to set expectations,
-                  not promises.
+                <div class="card-title">Onboarding Funnel</div>
+                <div class="card-subtitle">Automated KYB + KYC + EDD</div>
+              </div>
+              <span class="pill-soft">Decisioning &lt; 60s</span>
+            </div>
+            <div class="kpi-value" id="kpi-merchants">312</div>
+            <div class="kpi-label">Active AU merchants in closed pilot</div>
+            <div class="kpi-trend">
+              <span class="trend-up">▲ 41</span>
+              <span class="muted">awaiting EDD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 18px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Volume by Corridor (Last 7 Days)</div>
+                <div class="card-subtitle">
+                  Simulated live data · AU outbound
                 </div>
               </div>
-              <div class="chart-legend">
-                <div class="legend-item">
-                  <span class="legend-dot"></span>
-                  <span>Qualified Leads</span>
+              <span class="pill-soft">
+                View: <span id="corridor-view-label">Merchant Volume</span>
+              </span>
+            </div>
+            <canvas id="corridorChart" style="height: 240px;"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Rail Success Distribution</div>
+                <div class="card-subtitle">By transaction count</div>
+              </div>
+              <span class="pill-soft">Health · Failover · Latency</span>
+            </div>
+            <canvas id="railChart" style="height: 240px;"></canvas>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 18px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Universal QR – AU Café Demo</div>
+                <div class="card-subtitle">
+                  Synthetic merchant: Sydney Harbour Café (MCC 5812)
                 </div>
-                <div class="legend-item">
-                  <span class="legend-dot legend-dot-secondary"></span>
-                  <span>Projected Conversations</span>
+              </div>
+              <span class="pill-soft success">Certification-ready payload</span>
+            </div>
+            <div class="qr-box">
+              <div class="qr-placeholder"></div>
+              <div class="qr-info">
+                <div class="muted">
+                  This QR embeds certified rail payloads:
+                </div>
+                <div class="qr-pill-row">
+                  <span class="chip">PayID / NPP</span>
+                  <span class="chip">UPI</span>
+                  <span class="chip">DuitNow</span>
+                  <span class="chip">Alipay+</span>
+                  <span class="chip">WeChat Pay</span>
+                  <span class="chip">UnionPay QR</span>
+                  <span class="chip">PayPak</span>
+                </div>
+                <div class="mt-2 small-label">
+                  Scanning this QR in the POC triggers the **Routing Simulator**
+                  with pre-filled synthetic context for AU → IN.
+                </div>
+                <button
+                  class="btn-secondary mt-2"
+                  id="btn-simulate-qr-scan"
+                >
+                  📷 Simulate QR Scan → Routing Decision
+                </button>
+              </div>
+            </div>
+            <div class="mt-2 small-label">
+              Note: No real payment rails or PSP endpoints are called in this
+              prototype. All data is sandboxed and synthetic.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Latest Synthetic Transactions</div>
+                <div class="card-subtitle">
+                  Pseudo-real data for UX & flow validation
+                </div>
+              </div>
+              <span class="pill-soft">Sample size: 10</span>
+            </div>
+            <div class="table-wrapper" id="latest-tx-table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tx ID</th>
+                    <th>Merchant</th>
+                    <th>Corridor</th>
+                    <th>Rail</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="latest-tx-body">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROUTING SIMULATOR -->
+      <section id="routing" class="section">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Smart Routing Simulator</div>
+                <div class="card-subtitle">
+                  Demonstrates <300 ms decisioning logic with synthetic rails.
+                </div>
+              </div>
+              <span class="pill-soft">No external APIs · No real money</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label">Corridor</label>
+                <select id="route-corridor" class="form-select">
+                  <option value="AU-IN">AU → IN (Students · Remittances)</option>
+                  <option value="AU-PK">AU → PK (Family remittances)</option>
+                  <option value="AU-MY">AU → MY (Travel / Tourism)</option>
+                  <option value="Domestic">AU Domestic (PayID only)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Amount (AUD)</label>
+                <input
+                  type="number"
+                  class="form-input"
+                  id="route-amount"
+                  value="125.50"
+                  min="1"
+                  step="0.01"
+                />
+              </div>
+              <div class="form-field">
+                <label class="form-label">Merchant Type</label>
+                <select id="route-merchant-type" class="form-select">
+                  <option value="low">Low risk – Café / Retail (MCC 5812)</option>
+                  <option value="medium">
+                    Medium risk – Online Services (MCC 4899)
+                  </option>
+                  <option value="high">
+                    High risk – Digital Assets (MCC 6051)
+                  </option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Network Conditions</label>
+                <select id="route-network" class="form-select">
+                  <option value="normal">Normal – All rails healthy</option>
+                  <option value="upi-down">
+                    UPI degraded · AP+ & PayID stable
+                  </option>
+                  <option value="payid-down">
+                    PayID degraded · UPI/DuitNow stable
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-4 flex-between">
+              <div class="muted">
+                When you **run simulation**, the engine computes cost, FX, rail
+                health, and compliance scores against synthetic data.
+              </div>
+              <button class="btn-primary" id="btn-run-routing">
+                ⚡ Run Routing Decision
+              </button>
+            </div>
+
+            <div class="mt-4">
+              <div class="card-subtitle">Decision Preview</div>
+              <div class="code-box" id="routing-decision-box">
+                Waiting for simulation…
+              </div>
+              <div class="mt-1 small-label">
+                Deep scoring view is available for internal ops; merchants only
+                see a simplified “best rail selected” message to protect routing
+                IP.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Scoring Breakdown (Synthetic)</div>
+                <div class="card-subtitle">
+                  Weights: Cost · FX · Success · Uptime · Compliance
+                </div>
+              </div>
+              <span class="pill-soft">View: Internal · Deep Mode</span>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rail</th>
+                    <th>Cost Score</th>
+                    <th>FX Score</th>
+                    <th>Success Score</th>
+                    <th>Risk</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="routing-score-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-2 small-label">
+              Scores above are purely synthetic and designed to *feel* like
+              production numbers. No real pricing, FX, or PSP SLAs are used.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONBOARDING & KYC -->
+      <section id="onboarding" class="section">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Merchant Onboarding (Dummy Flow)</div>
+                <div class="card-subtitle">
+                  ABN/ACN lookup → Director KYC → Risk score &lt; 60s.
+                </div>
+              </div>
+              <span class="pill-soft">Synthetic data · AU-only</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label">ABN / ACN</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="onb-abn"
+                  placeholder="e.g. 12 345 678 901"
+                />
+              </div>
+              <div class="form-field">
+                <label class="form-label">Legal Entity Name</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="onb-legal-name"
+                  placeholder="Sydney Harbour Café Pty Ltd"
+                />
+              </div>
+              <div class="form-field">
+                <label class="form-label">Trading Name</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="onb-trading-name"
+                  placeholder="Harbour Café"
+                />
+              </div>
+              <div class="form-field">
+                <label class="form-label">MCC (Simulated)</label>
+                <select id="onb-mcc" class="form-select">
+                  <option value="5812">5812 – Restaurants & Cafes</option>
+                  <option value="5999">
+                    5999 – Misc. & Specialty Retail
+                  </option>
+                  <option value="6051">
+                    6051 – Digital Currency / High Risk
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="card-subtitle">Primary Director (Synthetic)</div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label">Full Name</label>
+                  <input
+                    type="text"
+                    class="form-input"
+                    id="onb-director-name"
+                    placeholder="Amelia Chen"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">DOB</label>
+                  <input type="date" class="form-input" id="onb-director-dob" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label">ID Document (Simulated)</label>
+                  <select id="onb-doc-type" class="form-select">
+                    <option>AU Passport</option>
+                    <option>AU Driver Licence</option>
+                    <option>Foreign Passport + Visa</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Estimated Monthly Volume</label>
+                  <input
+                    type="number"
+                    class="form-input"
+                    id="onb-volume"
+                    placeholder="e.g. 35000"
+                  />
                 </div>
               </div>
             </div>
-            <div class="chart-body">
-              <svg class="chart-svg" viewBox="0 0 320 190" aria-label="ROI bar chart">
-                <!-- Axes -->
-                <line x1="40" y1="20" x2="40" y2="160" stroke="rgba(255,255,255,0.24)" stroke-width="1" />
-                <line x1="40" y1="160" x2="300" y2="160" stroke="rgba(255,255,255,0.24)" stroke-width="1" />
-                <!-- Y labels -->
-                <text x="32" y="163" font-size="9" fill="rgba(200,205,255,0.75)" text-anchor="end">0</text>
-                <text x="32" y="135" font-size="9" fill="rgba(200,205,255,0.75)" text-anchor="end">5</text>
-                <text x="32" y="107" font-size="9" fill="rgba(200,205,255,0.75)" text-anchor="end">10</text>
-                <text x="32" y="79" font-size="9" fill="rgba(200,205,255,0.75)" text-anchor="end">15</text>
-                <text x="32" y="51" font-size="9" fill="rgba(200,205,255,0.75)" text-anchor="end">20</text>
 
-                <!-- Bars (Month 1 & 2) -->
-                <!-- Month 1 -->
-                <rect class="chart-bar" x="70" y="112" width="28" height="48"
-                  fill="rgba(199,255,78,0.85)"
-                  data-label="Month 1 – Qualified Leads"
-                  data-value="8"
-                  data-detail="Leads: 8 | Spend: S$500 test"
-                  rx="4" />
-                <rect class="chart-bar" x="108" y="128" width="28" height="32"
-                  fill="rgba(255,107,61,0.9)"
-                  data-label="Month 1 – Conversations"
-                  data-value="4"
-                  data-detail="~50% conversion to conversations"
-                  rx="4" />
-
-                <!-- Month 2 -->
-                <rect class="chart-bar" x="190" y="88" width="28" height="72"
-                  fill="rgba(199,255,78,0.8)"
-                  data-label="Month 2 – Qualified Leads"
-                  data-value="12"
-                  data-detail="Leads: 12 | Scaled winning angles"
-                  rx="4" />
-                <rect class="chart-bar" x="228" y="107" width="28" height="53"
-                  fill="rgba(255,107,61,0.9)"
-                  data-label="Month 2 – Conversations"
-                  data-value="7"
-                  data-detail="Higher lead quality and better fit"
-                  rx="4" />
-
-                <!-- X labels -->
-                <text x="92" y="176" font-size="9" fill="rgba(200,205,255,0.8)" text-anchor="middle">Month 1</text>
-                <text x="212" y="176" font-size="9" fill="rgba(200,205,255,0.8)" text-anchor="middle">Month 2</text>
-              </svg>
+            <div class="mt-4 flex-between">
+              <div class="muted">
+                Clicking **Run Synthetic KYC** will generate a realistic risk
+                score, sanctions check, and onboarding decision without calling
+                any external vendor.
+              </div>
+              <button class="btn-primary" id="btn-run-onboarding">
+                🔍 Run Synthetic KYC
+              </button>
             </div>
-            <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--text-muted);">
-              Once we validate real-world performance (CPL, lead quality, and sales
-              feedback), we can refine this model, increase ad budget confidently,
-              and explore multi-channel expansion.
-            </p>
+
+            <div class="mt-4">
+              <div class="card-subtitle">Result Snapshot</div>
+              <div class="code-box" id="onb-result-box">
+                No merchant simulated yet.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Onboarding Queue (Dummy Data)</div>
+                <div class="card-subtitle">
+                  Mix of auto-approved, manual review, and declined cases.
+                </div>
+              </div>
+              <span class="pill-soft success">Risk-based · AUSTRAC-style</span>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Merchant</th>
+                    <th>MCC</th>
+                    <th>Risk Tier</th>
+                    <th>Status</th>
+                    <th>Decision Time</th>
+                  </tr>
+                </thead>
+                <tbody id="onb-queue-body">
+                  <!-- JS populates -->
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-2 small-label">
+              These records are synthetic but formatted to mirror real
+              AU onboarding data points expected by sponsor banks.
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ================= COMPETITOR SNAPSHOT ================= -->
-    <section id="competitors">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker">Positioning in Context</div>
-            <h2 class="section-title">Competitor Snapshot</h2>
-          </div>
-          <p class="section-description">
-            SimplerSupply wins by staying light where competitors are heavy. The matrix below
-            summarises how we position the messaging and offer relative to common alternatives.
-          </p>
-        </div>
-
-        <div class="competitor-grid">
-          <div class="card comp-matrix-card reveal delay-1">
-            <h3 class="card-title">Mini Competitive Matrix</h3>
-            <p class="card-subtitle">
-              Not an exhaustive market map — focused on messaging implications for our ads.
-            </p>
-            <table class="comp-matrix-table">
-              <thead>
-                <tr>
-                  <th>Solution</th>
-                  <th>Setup Complexity</th>
-                  <th>Fit for Small CPG</th>
-                  <th>Training Required</th>
-                  <th>Cost Per Month</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>SimplerSupply</td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-strength"></span> Very Low
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-strength"></span> Excellent
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-strength"></span> None
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-strength"></span> Low
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Legacy ERP / Inventory Systems</td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-weak"></span> Very High
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-medium"></span> Limited
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-weak"></span> Extensive
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-weak"></span> High
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Generic Order Apps / Portals</td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-medium"></span> Medium
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-medium"></span> Mixed
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-medium"></span> Some
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-medium"></span> Medium
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Spreadsheets &amp; WhatsApp</td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-strength"></span> Low
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-weak"></span> Poor
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-strength"></span> None
-                    </span>
-                  </td>
-                  <td>
-                    <span class="badge-rating">
-                      <span class="dot-strength"></span> Low (but costly errors)
-                    </span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+      <!-- COMPLIANCE & RISK -->
+      <section id="compliance" class="section">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Risk & Compliance Console</div>
+                <div class="card-subtitle">
+                  Synthetic cases for AUSTRAC-style risk matrix.
+                </div>
+              </div>
+              <span class="pill-soft warning">EDD Driven · Manual Review</span>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Merchant</th>
+                    <th>Corridor</th>
+                    <th>Risk Score</th>
+                    <th>Tier</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="risk-table-body">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-2 small-label">
+              Click any row to load a full synthetic case summary in the
+              **Case Details** panel.
+            </div>
           </div>
 
-          <div class="card reveal delay-2">
-            <h3 class="card-title">Messaging Implications</h3>
-            <p class="card-subtitle">
-              The competitive landscape justifies our core angles and experiment themes.
-            </p>
-            <ul class="fancy-list">
-              <li>Highlight “no training, no integration, no IT” repeatedly — it’s a major differentiator.</li>
-              <li>Contrast chaos of WhatsApp/spreadsheets with the calm predictability of SimplerSupply.</li>
-              <li>Use social proof and concrete outcomes: fewer stock-outs, fewer reorder errors.</li>
-              <li>Frame as a “lightweight control layer” not “another system” — reduces adoption friction.</li>
-            </ul>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Case Details (Synthetic)</div>
+                <div class="card-subtitle">
+                  Shows how AUSTRAC-style logic would work in production.
+                </div>
+              </div>
+              <span class="pill-soft">Demo only · No real PII</span>
+            </div>
+            <div id="risk-case-details" class="muted">
+              Select a merchant from the table to view a simulated case:
+              corridor risk, sanctions checks, behavioural indicators, and
+              recommended EDD actions.
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ================= SWOT SUMMARY ================= -->
-    <section id="swot">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker">Strategic Lens</div>
-            <h2 class="section-title">SWOT Summary</h2>
-          </div>
-          <p class="section-description">
-            A concise SWOT view to align expectations and keep our experimentation honest
-            about where the opportunities and risks lie.
-          </p>
-        </div>
-
-        <div class="swot-grid">
-          <div class="swot-card reveal delay-1">
-            <div class="swot-label swot-S">Strengths</div>
-            <ul class="fancy-list">
-              <li>Product is ready off-the-shelf — no integration hurdles.</li>
-              <li>Purpose-built for small CPG suppliers; clear and narrow ICP.</li>
-              <li>Low friction onboarding: no installation, minimal training.</li>
-              <li>Lean, experiment-driven approach to paid acquisition.</li>
-            </ul>
-          </div>
-          <div class="swot-card reveal delay-2">
-            <div class="swot-label swot-W">Weaknesses</div>
-            <ul class="fancy-list">
-              <li>No historical paid data yet — all projections are directional.</li>
-              <li>Manual outreach could limit scale if volume increases rapidly.</li>
-              <li>Limited brand recognition versus larger software vendors.</li>
-              <li>Small initial budget means we must be careful with experiment design.</li>
-            </ul>
-          </div>
-          <div class="swot-card reveal delay-3">
-            <div class="swot-label swot-O">Opportunities</div>
-            <ul class="fancy-list">
-              <li>First-mover advantage in “lightweight order control” for small CPG teams.</li>
-              <li>Cross-country expansion once SG funnel proves repeatable.</li>
-              <li>Layering Meta/retargeting for high-ROI remarketing later.</li>
-              <li>Potential partner/referral loops with stockists and distributors.</li>
-            </ul>
-          </div>
-          <div class="swot-card reveal delay-4">
-            <div class="swot-label swot-T">Threats</div>
-            <ul class="fancy-list">
-              <li>Competitors may reposition as “simple” to block differentiation.</li>
-              <li>Rising ad costs on LinkedIn if we don’t optimise quickly.</li>
-              <li>Founders might delay operations improvements despite awareness.</li>
-              <li>Overfitting to early data without enough experimentation breadth.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SUPPORT & NEXT STEPS ================= -->
-    <section id="cta">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker">Partnership Structure</div>
-            <h2 class="section-title">Support &amp; Next Steps</h2>
-          </div>
-          <p class="section-description">
-            If we move forward, here is how support, communication, and decision-making
-            will work throughout the pilot and beyond.
-          </p>
-        </div>
-
-        <div class="support-grid">
-          <div class="card reveal delay-1">
-            <h3 class="card-title">Ongoing Support Model</h3>
-            <p class="card-subtitle">
-              Designed to be light-touch on your side while maintaining fast iteration speed.
-            </p>
-            <ul class="fancy-list">
-              <li>Weekly performance review summarising spend, CPL, and key insights.</li>
-              <li>Clear summary of which angles and audiences are working — and which are not.</li>
-              <li>Simple “approve or adjust” workflow for new creatives and copy.</li>
-              <li>Quarterly (or post-pilot) strategy review to decide on expansion and scaling.</li>
-            </ul>
-
-            <h3 style="margin-top:1.1rem;font-size:0.95rem;">Pilot Timeline (Indicative)</h3>
-            <ul class="timeline">
-              <li><strong>Week 0–1:</strong> Audit, tracking readiness, and test plan finalised.</li>
-              <li><strong>Week 1–2:</strong> Campaign setup, creative production, first ads live.</li>
-              <li><strong>Week 3–4:</strong> Optimisation, early learning synthesis, initial adjustments.</li>
-              <li><strong>End of Month 1:</strong> Go/adjust/stop decision based on data and qualitative feedback.</li>
-            </ul>
+      <!-- LEDGER & SETTLEMENT -->
+      <section id="ledger" class="section">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Ledger & Settlement View</div>
+                <div class="card-subtitle">
+                  Double-entry style ledger with synthetic AU payouts.
+                </div>
+              </div>
+              <span class="pill-soft success">PayID · T+0 / T+1</span>
+            </div>
+            <div class="flex-between mt-2">
+              <div class="flex-row">
+                <span class="small-label">Filter corridor:</span>
+                <select
+                  id="ledger-corridor-filter"
+                  class="form-select"
+                  style="max-width: 180px;"
+                >
+                  <option value="ALL">All</option>
+                  <option value="AU-IN">AU → IN</option>
+                  <option value="AU-PK">AU → PK</option>
+                  <option value="AU-MY">AU → MY</option>
+                  <option value="Domestic">Domestic AU</option>
+                </select>
+              </div>
+              <button class="btn-secondary" id="btn-simulate-settlement">
+                💸 Simulate End-of-Day Settlement
+              </button>
+            </div>
+            <div class="table-wrapper mt-2">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tx ID</th>
+                    <th>Merchant</th>
+                    <th>Corridor</th>
+                    <th>Gross (AUD)</th>
+                    <th>Fee</th>
+                    <th>Net</th>
+                    <th>Settlement</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-body">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-2 small-label">
+              Toggling settlement sets status to “Settled via PayID” or
+              “Queued T+1 via BSB”. All rows are synthetic and kept
+              in-memory only.
+            </div>
           </div>
 
-          <div class="cta-panel reveal delay-2">
-            <h3>Conclusion &amp; Call to Action</h3>
-            <p>
-              The goal of this proposal is simple: give you a clear, low-risk path to
-              validate whether paid LinkedIn acquisition can reliably feed SimplerSupply’s
-              beta pipeline — without locking you into heavy, long-term commitments.
-            </p>
-            <ul class="cta-points">
-              <li>We start with a modest test budget and strict focus on high-signal experiments.</li>
-              <li>We measure what matters: qualified leads, conversations, and learnings per dollar.</li>
-              <li>We keep the stack light, the communication clear, and the decision points explicit.</li>
-            </ul>
-            <p class="cta-footer">
-              If you’re aligned with this approach, the next step is simply to approve
-              this pilot structure within Freelancer so we can begin Phase 0 and make
-              your LinkedIn beta lead engine a reality.
-            </p>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Synthetic Settlement Summary</div>
+                <div class="card-subtitle">
+                  Aggregated by corridor and settlement channel.
+                </div>
+              </div>
+              <span class="pill-soft">Snapshot · Not persisted</span>
+            </div>
+            <canvas id="settlementChart" style="height: 240px;"></canvas>
+            <div class="mt-2 small-label" id="settlement-summary-text">
+              No settlement simulated yet. Trigger the “End-of-Day Settlement”
+              button to generate a synthetic payout breakdown.
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- WEBHOOKS & NOTIFICATIONS -->
+      <section id="webhooks" class="section">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Webhook Delivery Log (Dummy)</div>
+                <div class="card-subtitle">
+                  Simulated notifications to merchant systems.
+                </div>
+              </div>
+              <span class="pill-soft">Single endpoint · HMAC signed</span>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Merchant</th>
+                    <th>URL</th>
+                    <th>Status</th>
+                    <th>Retries</th>
+                  </tr>
+                </thead>
+                <tbody id="webhook-body">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-2 flex-between">
+              <div class="small-label">
+                Failed webhooks are added to a synthetic DLQ. Use **Replay
+                Failed** to update their status within the POC only.
+              </div>
+              <button class="btn-secondary" id="btn-replay-webhooks">
+                ↻ Replay Failed
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Webhook Payload Sample</div>
+                <div class="card-subtitle">
+                  Shows a typical payment.completed notification.
+                </div>
+              </div>
+              <span class="pill-soft">HMAC-SHA256 · X-Signature header</span>
+            </div>
+            <div class="code-box" id="webhook-payload-box">
+{
+  "event": "payment.completed",
+  "data": {
+    "tx_id": "TXN-AUIN-482991",
+    "merchant_ref": "ORDER-4391",
+    "amount": 125.50,
+    "currency": "AUD",
+    "corridor": "AU-IN",
+    "rail": "UPI",
+    "status": "settled"
+  },
+  "meta": {
+    "attempt": 1,
+    "sent_at": "2025-11-21T03:19:12Z"
+  }
+}
+              </div>
+            <div class="mt-2 small-label">
+              In a real build, webhook signatures, delivery status, and replay
+              attempts would be persisted and auditable for AUSTRAC and
+              sponsor-bank expectations. Here, they’re kept in-memory only for
+              demo purposes.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <!-- ================= FOOTER NOTE ================= -->
-  <footer class="footer-note-wrapper">
-    <div class="footer-ribbon">
-      <div class="ribbon-inner">
-        All project communication and payments will be handled exclusively through
-        Freelancer in accordance with Freelancer policies.
-      </div>
-      <div class="footer-caption">
-        This ensures compliance, protects both parties, and keeps every milestone
-        transparent and trackable.
-      </div>
-    </div>
-  </footer>
-
-  <!-- ================= INTERACTIVITY (JS) ================= -->
-  <div id="chartTooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
-
   <script>
-    // ===== IntersectionObserver for reveal-on-scroll =====
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
+    // -----------------------------
+    // Synthetic Data Generators
+    // -----------------------------
+
+    const merchants = [
+      {
+        name: "Sydney Harbour Café",
+        corridor: "AU-IN",
+        mcc: "5812",
+        riskTier: "Low",
+        riskScore: 21,
+        status: "Auto-approved",
+        decisionTime: "42s",
       },
       {
-        threshold: 0.16
-      }
-    );
-    revealEls.forEach(el => observer.observe(el));
-
-    // ===== Animated Counters (trigger when hero metrics visible) =====
-    const counters = document.querySelectorAll('.counter');
-    let countersStarted = false;
-
-    const countersObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !countersStarted) {
-            countersStarted = true;
-            counters.forEach(counter => {
-              const target = parseInt(counter.dataset.target, 10);
-              const duration = 1200;
-              const startTime = performance.now();
-
-              function update(now) {
-                const elapsed = now - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-                const current = Math.floor(eased * target);
-                counter.textContent = current.toString();
-                if (progress < 1) requestAnimationFrame(update);
-                else counter.textContent = target.toString();
-              }
-              requestAnimationFrame(update);
-            });
-            countersObserver.disconnect();
-          }
-        });
+        name: "Melbourne Global Remit",
+        corridor: "AU-PK",
+        mcc: "4829",
+        riskTier: "Medium",
+        riskScore: 56,
+        status: "EDD – In Review",
+        decisionTime: "Manual",
       },
-      { threshold: 0.4 }
+      {
+        name: "Perth Crypto Desk",
+        corridor: "AU-PK",
+        mcc: "6051",
+        riskTier: "High",
+        riskScore: 82,
+        status: "EDD – On Hold",
+        decisionTime: "Manual",
+      },
+      {
+        name: "Gold Coast Travel Hub",
+        corridor: "AU-MY",
+        mcc: "4722",
+        riskTier: "Low",
+        riskScore: 34,
+        status: "Auto-approved",
+        decisionTime: "51s",
+      },
+      {
+        name: "Brisbane EdTech Services",
+        corridor: "AU-IN",
+        mcc: "8299",
+        riskTier: "Medium",
+        riskScore: 49,
+        status: "Auto-approved",
+        decisionTime: "58s",
+      },
+    ];
+
+    const latestTransactions = [
+      {
+        id: "TXN-AUIN-482991",
+        merchant: "Sydney Harbour Café",
+        corridor: "AU-IN",
+        rail: "UPI",
+        amount: 125.5,
+        status: "Settled",
+      },
+      {
+        id: "TXN-AUDOM-231891",
+        merchant: "Brisbane EdTech Services",
+        corridor: "Domestic",
+        rail: "PayID",
+        amount: 980.0,
+        status: "Pending",
+      },
+      {
+        id: "TXN-AUPK-998341",
+        merchant: "Melbourne Global Remit",
+        corridor: "AU-PK",
+        rail: "Alipay+",
+        amount: 450.0,
+        status: "Settled",
+      },
+      {
+        id: "TXN-AUMY-118991",
+        merchant: "Gold Coast Travel Hub",
+        corridor: "AU-MY",
+        rail: "DuitNow",
+        amount: 212.4,
+        status: "Settled",
+      },
+      {
+        id: "TXN-AUDOM-918731",
+        merchant: "Sydney Harbour Café",
+        corridor: "Domestic",
+        rail: "PayID",
+        amount: 18.75,
+        status: "Settled",
+      },
+      {
+        id: "TXN-AUIN-118761",
+        merchant: "Brisbane EdTech Services",
+        corridor: "AU-IN",
+        rail: "UPI",
+        amount: 991.25,
+        status: "Failed",
+      },
+      {
+        id: "TXN-AUPK-337611",
+        merchant: "Perth Crypto Desk",
+        corridor: "AU-PK",
+        rail: "UnionPay QR",
+        amount: 3000.0,
+        status: "Pending",
+      },
+      {
+        id: "TXN-AUMY-662841",
+        merchant: "Gold Coast Travel Hub",
+        corridor: "AU-MY",
+        rail: "WeChat Pay",
+        amount: 650.0,
+        status: "Settled",
+      },
+      {
+        id: "TXN-AUIN-009144",
+        merchant: "Sydney Harbour Café",
+        corridor: "AU-IN",
+        rail: "UPI",
+        amount: 32.9,
+        status: "Settled",
+      },
+      {
+        id: "TXN-AUPK-823741",
+        merchant: "Melbourne Global Remit",
+        corridor: "AU-PK",
+        rail: "Alipay+",
+        amount: 180.0,
+        status: "Settled",
+      },
+    ];
+
+    let ledgerRows = latestTransactions.map((tx) => ({
+      ...tx,
+      fee: +(tx.amount * 0.0075).toFixed(2),
+      net: +(tx.amount * 0.9925).toFixed(2),
+      settlementStatus: "Queued",
+    }));
+
+    let webhookLog = [
+      {
+        event: "payment.completed",
+        merchant: "Sydney Harbour Café",
+        url: "https://api.sydneycafe.com/webhooks/payments",
+        status: "200 OK",
+        retries: 1,
+      },
+      {
+        event: "settlement.created",
+        merchant: "Melbourne Global Remit",
+        url: "https://remit.example.com/hooks/settlement",
+        status: "500 ERROR",
+        retries: 3,
+      },
+      {
+        event: "payment.failed",
+        merchant: "Brisbane EdTech Services",
+        url: "https://edtech.au/hooks/payments",
+        status: "200 OK",
+        retries: 1,
+      },
+      {
+        event: "kyc.review_required",
+        merchant: "Perth Crypto Desk",
+        url: "https://crypto.perth/hooks/compliance",
+        status: "Timeout",
+        retries: 2,
+      },
+    ];
+
+    // -----------------------------
+    // Sidebar Navigation
+    // -----------------------------
+    const navItems = document.querySelectorAll(".nav-item");
+    const sections = document.querySelectorAll(".section");
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const target = item.dataset.section;
+        navItems.forEach((n) => n.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+        item.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // -----------------------------
+    // Dashboard: Charts & Latest TX
+    // -----------------------------
+    const corridorCtx = document.getElementById("corridorChart").getContext("2d");
+    const railCtx = document.getElementById("railChart").getContext("2d");
+    const settlementCtx =
+      document.getElementById("settlementChart").getContext("2d");
+
+    let corridorChart, railChart, settlementChart;
+
+    function initCorridorChart() {
+      const labels = ["AU-IN", "AU-PK", "AU-MY", "Domestic"];
+      const data = [720000, 310000, 190000, 622190];
+      corridorChart = new Chart(corridorCtx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Volume (AUD)",
+              data,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#9ca3af", font: { size: 11 } },
+            },
+            y: {
+              grid: { color: "#1f2937" },
+              ticks: {
+                color: "#9ca3af",
+                font: { size: 11 },
+                callback: (v) => "$" + (v / 1000).toFixed(0) + "k",
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function initRailChart() {
+      const labels = ["PayID", "UPI", "DuitNow", "Alipay+", "WeChat", "UnionPay"];
+      const data = [2850, 3920, 1450, 1040, 890, 280];
+      railChart = new Chart(railCtx, {
+        type: "doughnut",
+        data: {
+          labels,
+          datasets: [
+            {
+              data,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                color: "#9ca3af",
+                font: { size: 11 },
+              },
+            },
+          },
+          cutout: "60%",
+        },
+      });
+    }
+
+    function initSettlementChart() {
+      settlementChart = new Chart(settlementCtx, {
+        type: "bar",
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: "Settled via PayID",
+              data: [],
+            },
+            {
+              label: "Queued (BSB / T+1)",
+              data: [],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              labels: {
+                color: "#9ca3af",
+                font: { size: 11 },
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#9ca3af", font: { size: 11 } },
+            },
+            y: {
+              grid: { color: "#1f2937" },
+              ticks: {
+                color: "#9ca3af",
+                font: { size: 11 },
+                callback: (v) => "$" + (v / 1000).toFixed(0) + "k",
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function populateLatestTxTable() {
+      const body = document.getElementById("latest-tx-body");
+      body.innerHTML = "";
+      latestTransactions.forEach((tx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${tx.id}</td>
+          <td>${tx.merchant}</td>
+          <td>${tx.corridor}</td>
+          <td>${tx.rail}</td>
+          <td>$${tx.amount.toFixed(2)}</td>
+          <td>
+            <span class="status-pill ${
+              tx.status === "Settled"
+                ? "low"
+                : tx.status === "Pending"
+                ? "medium"
+                : "high"
+            }">
+              ● ${tx.status}
+            </span>
+          </td>
+        `;
+        body.appendChild(tr);
+      });
+    }
+
+    // -----------------------------
+    // Routing Simulator
+    // -----------------------------
+    const routingDecisionBox = document.getElementById("routing-decision-box");
+    const routingScoreBody = document.getElementById("routing-score-body");
+
+    function simulateRouting() {
+      const corridor = document.getElementById("route-corridor").value;
+      const amount = parseFloat(
+        document.getElementById("route-amount").value || "0"
+      );
+      const merchantType =
+        document.getElementById("route-merchant-type").value;
+      const network = document.getElementById("route-network").value;
+
+      const rails =
+        corridor === "Domestic"
+          ? ["PayID"]
+          : ["UPI", "Alipay+", "DuitNow", "WeChat", "UnionPay"];
+
+      const results = rails.map((rail) => {
+        let costScore = 100 - amount * 0.02;
+        let fxScore = 85 + Math.random() * 10;
+        let successScore = 90 + Math.random() * 8;
+        let riskScore = 90;
+
+        if (merchantType === "high") {
+          riskScore -= 15;
+        } else if (merchantType === "medium") {
+          riskScore -= 5;
+        }
+
+        if (network === "upi-down" && rail === "UPI") {
+          successScore -= 25;
+        }
+        if (network === "payid-down" && rail === "PayID") {
+          successScore -= 25;
+        }
+
+        const totalScore =
+          costScore * 0.25 + fxScore * 0.25 + successScore * 0.3 + riskScore * 0.2;
+
+        return {
+          rail,
+          costScore: Math.round(costScore),
+          fxScore: Math.round(fxScore),
+          successScore: Math.round(successScore),
+          riskScore: Math.round(riskScore),
+          totalScore: Math.round(totalScore),
+        };
+      });
+
+      results.sort((a, b) => b.totalScore - a.totalScore);
+      const best = results[0];
+
+      const decisionTime = 140 + Math.round(Math.random() * 100); // ms
+
+      routingDecisionBox.textContent = `
+Routing decision complete in ${decisionTime} ms
+
+Corridor: ${corridor}
+Amount: AUD ${amount.toFixed(2)}
+Merchant risk: ${
+        merchantType === "low"
+          ? "Low"
+          : merchantType === "medium"
+          ? "Medium"
+          : "High"
+      }
+Network state: ${
+        network === "normal"
+          ? "All rails healthy"
+          : network === "upi-down"
+          ? "UPI degraded · Others stable"
+          : "PayID degraded · Alt rails stable"
+      }
+
+Selected rail: ${best.rail}
+Total routing score: ${best.totalScore}/100
+
+Key factors:
+• Cost & FX: ${best.costScore}/100 & ${best.fxScore}/100
+• Historical success: ${best.successScore}/100
+• Compliance & corridor risk: ${best.riskScore}/100
+
+Internal note: This view is for internal ops only. Merchants would see a
+simplified explanation such as “Best rail selected based on price, speed,
+and reliability”.
+      `.trim();
+
+      routingScoreBody.innerHTML = "";
+      results.forEach((r) => {
+        const tr = document.createElement("tr");
+        const riskTier =
+          r.riskScore >= 85 ? "Low" : r.riskScore >= 70 ? "Medium" : "High";
+        tr.innerHTML = `
+          <td>${r.rail}</td>
+          <td>${r.costScore}</td>
+          <td>${r.fxScore}</td>
+          <td>${r.successScore}</td>
+          <td>
+            <span class="status-pill ${
+              riskTier === "Low"
+                ? "low"
+                : riskTier === "Medium"
+                ? "medium"
+                : "high"
+            }">● ${riskTier}</span>
+          </td>
+          <td><strong>${r.totalScore}</strong></td>
+        `;
+        routingScoreBody.appendChild(tr);
+      });
+    }
+
+    document
+      .getElementById("btn-run-routing")
+      .addEventListener("click", simulateRouting);
+
+    document
+      .getElementById("btn-simulate-qr-scan")
+      .addEventListener("click", () => {
+        // Pre-fill routing with AU-IN & café setup
+        document.getElementById("route-corridor").value = "AU-IN";
+        document.getElementById("route-amount").value = 32.9;
+        document.getElementById("route-merchant-type").value = "low";
+        document.getElementById("route-network").value = "normal";
+        // Switch to routing section
+        navItems.forEach((n) => n.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+        document
+          .querySelector('.nav-item[data-section="routing"]')
+          .classList.add("active");
+        document.getElementById("routing").classList.add("active");
+        // Run sim with a slight delay to feel “real”
+        setTimeout(simulateRouting, 250);
+      });
+
+    // -----------------------------
+    // Onboarding & KYC
+    // -----------------------------
+    function populateOnboardingQueue() {
+      const body = document.getElementById("onb-queue-body");
+      body.innerHTML = "";
+      merchants.forEach((m) => {
+        const tr = document.createElement("tr");
+        const tierClass =
+          m.riskTier === "Low"
+            ? "low"
+            : m.riskTier === "Medium"
+            ? "medium"
+            : "high";
+        tr.innerHTML = `
+          <td>${m.name}</td>
+          <td>${m.mcc}</td>
+          <td>
+            <span class="status-pill ${tierClass}">● ${m.riskTier}</span>
+          </td>
+          <td>${m.status}</td>
+          <td>${m.decisionTime}</td>
+        `;
+        body.appendChild(tr);
+      });
+    }
+
+    function runSyntheticKYC() {
+      const legalName = document.getElementById("onb-legal-name").value || "New AU Merchant Pty Ltd";
+      const mcc = document.getElementById("onb-mcc").value;
+      const volume = parseFloat(
+        document.getElementById("onb-volume").value || "25000"
+      );
+      const directorName =
+        document.getElementById("onb-director-name").value || "Sample Director";
+      const docType =
+        document.getElementById("onb-doc-type").value || "AU Passport";
+
+      let baseRisk = 20;
+      if (mcc === "6051") baseRisk += 40;
+      else if (mcc === "5999") baseRisk += 10;
+
+      if (volume > 80000) baseRisk += 15;
+      else if (volume > 40000) baseRisk += 5;
+
+      const sanctionsHit = Math.random() < 0.03;
+      if (sanctionsHit) baseRisk += 30;
+
+      const riskScore = Math.min(95, baseRisk + Math.round(Math.random() * 15));
+      let tier = "Low";
+      let status = "Auto-approved";
+      let decision = "Full automation · No EDD required.";
+
+      if (riskScore >= 75) {
+        tier = "High";
+        status = "EDD – Manual Review";
+        decision =
+          "High-risk corridor / MCC. Queue for manual review, request POA and bank statement before activation.";
+      } else if (riskScore >= 50) {
+        tier = "Medium";
+        status = "Conditional Approval";
+        decision =
+          "Medium-risk merchant. Approve with capped limits and enable continuous transaction monitoring.";
+      }
+
+      const resultBox = document.getElementById("onb-result-box");
+      resultBox.textContent = `
+Merchant: ${legalName}
+Primary Director: ${directorName}
+Document: ${docType}
+MCC: ${mcc}
+Estimated Volume: AUD ${volume.toLocaleString()}
+
+Synthetic risk score: ${riskScore}/100 (${tier})
+Sanctions / PEP: ${sanctionsHit ? "Potential hit – escalate" : "No match detected"}
+Decision: ${status}
+
+Compliance notes:
+${decision}
+Risk-scoring matrix here is fully synthetic but mirrors how
+AUSTRAC-grade KYB/KYC decisions would be produced.
+      `.trim();
+
+      // Also push into queue visually (not persisted)
+      merchants.unshift({
+        name: legalName,
+        corridor: "AU-IN",
+        mcc,
+        riskTier: tier,
+        riskScore,
+        status,
+        decisionTime: "Simulated 38s",
+      });
+      if (merchants.length > 8) merchants.pop();
+      populateOnboardingQueue();
+    }
+
+    document
+      .getElementById("btn-run-onboarding")
+      .addEventListener("click", runSyntheticKYC);
+
+    // -----------------------------
+    // Compliance & Risk
+    // -----------------------------
+    const riskBody = document.getElementById("risk-table-body");
+    const riskDetails = document.getElementById("risk-case-details");
+
+    function populateRiskTable() {
+      riskBody.innerHTML = "";
+      merchants.forEach((m, idx) => {
+        const tr = document.createElement("tr");
+        const tierClass =
+          m.riskTier === "Low"
+            ? "low"
+            : m.riskTier === "Medium"
+            ? "medium"
+            : "high";
+        tr.innerHTML = `
+          <td>${m.name}</td>
+          <td>${m.corridor}</td>
+          <td>${m.riskScore}</td>
+          <td>
+            <span class="status-pill ${tierClass}">● ${m.riskTier}</span>
+          </td>
+          <td>${m.status}</td>
+        `;
+        tr.addEventListener("click", () => showRiskCase(idx));
+        riskBody.appendChild(tr);
+      });
+    }
+
+    function showRiskCase(index) {
+      const m = merchants[index];
+      const corridorNote =
+        m.corridor === "AU-IN"
+          ? "High student / remittance volume corridor · typically low fraud but subject to sanctions monitoring."
+          : m.corridor === "AU-PK"
+          ? "Remittance corridor with elevated sanctions sensitivity · additional STR/CTR thresholds applied."
+          : m.corridor === "AU-MY"
+          ? "Travel-driven corridor · chargeback risk moderate · FX volatility considered."
+          : "Domestic AU · standard NPP/PayID risk model applied.";
+
+      const eddAction =
+        m.riskTier === "High"
+          ? "Request POA, bank statements, ownership structure, and transaction narratives before activation. Maintain enhanced ongoing monitoring."
+          : m.riskTier === "Medium"
+          ? "Activate with moderate limits and layered monitoring. Re-evaluate within 30 days based on behaviour."
+          : "Standard onboarding controls sufficient. Monitor within normal AUSTRAC thresholds.";
+
+      riskDetails.innerHTML = `
+        <div class="card-subtitle">Merchant: ${m.name}</div>
+        <div class="mt-1">
+          <span class="tag">
+            <span class="tag-dot"></span>
+            Risk Score: ${m.riskScore}/100 (${m.riskTier})
+          </span>
+          <span class="chip">Corridor: ${m.corridor}</span>
+          <span class="chip">Status: ${m.status}</span>
+        </div>
+        <div class="mt-4 muted">
+          <strong>Corridor & Behavioural Context</strong><br />
+          ${corridorNote}
+        </div>
+        <div class="mt-2 muted">
+          <strong>Sanctions / PEP Screening (Synthetic)</strong><br />
+          No real provider is connected in this POC. All hits, if any, are generated
+          synthetically to show how the system would behave if a match appeared.
+        </div>
+        <div class="mt-2 muted">
+          <strong>Recommended EDD Actions</strong><br />
+          ${eddAction}
+        </div>
+        <div class="mt-2 small-label">
+          This entire case summary is generated using dummy data, but the structure
+          mirrors the outputs required for AUSTRAC audits and sponsor-bank reviews.
+        </div>
+      `;
+    }
+
+    // -----------------------------
+    // Ledger & Settlement
+    // -----------------------------
+    const ledgerBody = document.getElementById("ledger-body");
+    const ledgerFilter = document.getElementById("ledger-corridor-filter");
+    const settlementSummaryText = document.getElementById(
+      "settlement-summary-text"
     );
 
-    const metricsCard = document.querySelector('.metrics-card');
-    if (metricsCard) countersObserver.observe(metricsCard);
-
-    // ===== Chart Tooltip Logic =====
-    const tooltip = document.getElementById('chartTooltip');
-    const bars = document.querySelectorAll('.chart-bar');
-
-    function showTooltip(e) {
-      const label = this.dataset.label || '';
-      const value = this.dataset.value || '';
-      const detail = this.dataset.detail || '';
-      tooltip.innerHTML = '<strong>' + label + '</strong><br/>Value: ' + value + '<br/>' + detail;
-      tooltip.style.left = e.clientX + 'px';
-      tooltip.style.top = e.clientY + 'px';
-      tooltip.classList.add('visible');
-      tooltip.setAttribute('aria-hidden', 'false');
+    function renderLedger() {
+      const filter = ledgerFilter.value;
+      ledgerBody.innerHTML = "";
+      ledgerRows.forEach((r) => {
+        if (filter !== "ALL" && r.corridor !== filter) return;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.id}</td>
+          <td>${r.merchant}</td>
+          <td>${r.corridor}</td>
+          <td>$${r.amount.toFixed(2)}</td>
+          <td>$${r.fee.toFixed(2)}</td>
+          <td>$${r.net.toFixed(2)}</td>
+          <td>${r.settlementStatus}</td>
+        `;
+        ledgerBody.appendChild(tr);
+      });
     }
 
-    function moveTooltip(e) {
-      tooltip.style.left = e.clientX + 'px';
-      tooltip.style.top = e.clientY + 'px';
+    ledgerFilter.addEventListener("change", renderLedger);
+
+    function simulateSettlement() {
+      // Randomly settle some rows via PayID / mark others queued
+      ledgerRows = ledgerRows.map((r) => {
+        const willSettle = Math.random() > 0.3;
+        return {
+          ...r,
+          settlementStatus: willSettle
+            ? "Settled via PayID"
+            : "Queued T+1 (BSB)",
+        };
+      });
+      renderLedger();
+
+      // Build synthetic summary
+      const corridors = ["AU-IN", "AU-PK", "AU-MY", "Domestic"];
+      const payIdTotals = [];
+      const queuedTotals = [];
+
+      corridors.forEach((c) => {
+        const rows = ledgerRows.filter((r) => r.corridor === c);
+        const payId = rows
+          .filter((r) => r.settlementStatus === "Settled via PayID")
+          .reduce((sum, r) => sum + r.net, 0);
+        const queued = rows
+          .filter((r) => r.settlementStatus !== "Settled via PayID")
+          .reduce((sum, r) => sum + r.net, 0);
+        payIdTotals.push(payId);
+        queuedTotals.push(queued);
+      });
+
+      settlementChart.data.labels = corridors;
+      settlementChart.data.datasets[0].data = payIdTotals;
+      settlementChart.data.datasets[1].data = queuedTotals;
+      settlementChart.update();
+
+      settlementSummaryText.innerHTML = `
+        Synthetic end-of-day settlement generated.<br />
+        • ${payIdTotals
+          .map(
+            (v, i) =>
+              `${["AU-IN", "AU-PK", "AU-MY", "Domestic"][i]} via PayID: $${v.toFixed(
+                2
+              )}`
+          )
+          .join("<br />")}<br />
+        • Remaining net volume queued via BSB (T+1) in this demo.
+      `;
     }
 
-    function hideTooltip() {
-      tooltip.classList.remove('visible');
-      tooltip.setAttribute('aria-hidden', 'true');
+    document
+      .getElementById("btn-simulate-settlement")
+      .addEventListener("click", simulateSettlement);
+
+    // -----------------------------
+    // Webhooks
+    // -----------------------------
+    const webhookBody = document.getElementById("webhook-body");
+
+    function renderWebhooks() {
+      webhookBody.innerHTML = "";
+      webhookLog.forEach((w) => {
+        const statusClass =
+          w.status.startsWith("200") || w.status === "OK"
+            ? "low"
+            : w.status.startsWith("5") || w.status === "Timeout"
+            ? "high"
+            : "medium";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${w.event}</td>
+          <td>${w.merchant}</td>
+          <td class="muted">${w.url}</td>
+          <td>
+            <span class="status-pill ${statusClass}">● ${w.status}</span>
+          </td>
+          <td>${w.retries}</td>
+        `;
+        tr.addEventListener("click", () => {
+          // Show payload sample
+          document.getElementById("webhook-payload-box").textContent = JSON.stringify(
+            {
+              event: w.event,
+              data: {
+                tx_id: "TXN-DEMO-" + Math.floor(Math.random() * 999999),
+                merchant: w.merchant,
+                amount: +(50 + Math.random() * 500).toFixed(2),
+                currency: "AUD",
+                corridor: "AU-IN",
+                rail: "UPI",
+                status: "settled",
+              },
+              meta: {
+                attempt: w.retries,
+                sent_at: new Date().toISOString(),
+              },
+            },
+            null,
+            2
+          );
+        });
+        webhookBody.appendChild(tr);
+      });
     }
 
-    bars.forEach(bar => {
-      bar.addEventListener('mouseenter', showTooltip);
-      bar.addEventListener('mousemove', moveTooltip);
-      bar.addEventListener('mouseleave', hideTooltip);
+    function replayWebhooks() {
+      webhookLog = webhookLog.map((w) => {
+        if (w.status === "500 ERROR" || w.status === "Timeout") {
+          return { ...w, status: "200 OK (Replayed)", retries: w.retries + 1 };
+        }
+        return w;
+      });
+      renderWebhooks();
+    }
+
+    document
+      .getElementById("btn-replay-webhooks")
+      .addEventListener("click", replayWebhooks);
+
+    // -----------------------------
+    // Global demo actions
+    // -----------------------------
+    document.getElementById("btn-refresh-data").addEventListener("click", () => {
+      // Very light "refresh": randomise KPI values slightly
+      const volumeBase = 1800000 + Math.round(Math.random() * 150000);
+      const txCount = 11000 + Math.round(Math.random() * 2000);
+      const fxSavings = 19000 + Math.round(Math.random() * 5000);
+      const merchantsActive = 280 + Math.round(Math.random() * 80);
+
+      document.getElementById("kpi-volume").textContent =
+        "$" + volumeBase.toLocaleString();
+      document.getElementById("kpi-tx-count").textContent =
+        txCount.toLocaleString();
+      document.getElementById("kpi-fx-savings").textContent =
+        "$" + fxSavings.toLocaleString();
+      document.getElementById("kpi-merchants").textContent =
+        merchantsActive.toLocaleString();
+
+      // Light jitter on charts
+      corridorChart.data.datasets[0].data = corridorChart.data.datasets[0].data.map(
+        (v) => v * (0.95 + Math.random() * 0.1)
+      );
+      corridorChart.update();
+
+      railChart.data.datasets[0].data = railChart.data.datasets[0].data.map(
+        (v) => v * (0.95 + Math.random() * 0.1)
+      );
+      railChart.update();
     });
+
+    document.getElementById("btn-run-demo").addEventListener("click", () => {
+      // Simple orchestrated flow: QR → Routing → Ledger settlement
+      document.getElementById("btn-simulate-qr-scan").click();
+      setTimeout(() => {
+        navItems.forEach((n) => n.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+        document
+          .querySelector('.nav-item[data-section="ledger"]')
+          .classList.add("active");
+        document.getElementById("ledger").classList.add("active");
+        simulateSettlement();
+      }, 2000);
+    });
+
+    // -----------------------------
+    // Initialisation
+    // -----------------------------
+    function init() {
+      initCorridorChart();
+      initRailChart();
+      initSettlementChart();
+      populateLatestTxTable();
+      populateOnboardingQueue();
+      populateRiskTable();
+      renderLedger();
+      renderWebhooks();
+      // Default routing scores
+      simulateRouting();
+    }
+
+    window.addEventListener("load", init);
   </script>
 </body>
 </html>
